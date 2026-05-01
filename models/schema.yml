@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer-level summary table containing calculated CLTV and order metrics."
+    columns:
+      - name: customer_id
+        description: "The primary key for this table."
+        tests:
+          - unique
+          - not_null
+      - name: customer_lifetime_value
+        description: "Total amount spent by the customer on successful transactions."
+
+  - name: fct_payments
+    description: "Fact table containing all successful payment transactions."
+    columns:
+      - name: payment_id
+        description: "The primary key for this table."
+        tests:
+          - unique
+          - not_null
+      - name: amount_paid
+        description: "The amount processed in the transaction."
+        tests:
+          - not_null
